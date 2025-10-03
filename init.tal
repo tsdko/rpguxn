@@ -1,0 +1,6 @@
+@zero
+#000a #03 STZ2k LDZ2 EQU2 ( expected top: 01 )
+POP
+,zero LDR
+#12 ,zero STR2
+,zero JSRk

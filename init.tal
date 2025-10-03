@@ -1,6 +1,8 @@
+( final wst (hex): |69 69 01 01 )
 @zero
-#000a #03 STZ2k LDZ2 EQU2 ( expected top: 01 )
-POP
-,zero LDR
-#12 ,zero STR2
-,zero JSRk
+#6969
+;zero LDA2
+#a069 EQU2 ( output should be 1 )
+#42 ;zero STAk
+POP2 #69
+;zero LDA2 EQU2 ( output should be 1 )

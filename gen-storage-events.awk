@@ -6,8 +6,8 @@
 BEGIN {
 	# 64k ram + 256 working stack + 256 return stack
 	#mem_size = 64*1024 + 256 + 256
-	# reduced to 8 ram for early development
-	mem_size = 8 + 256 + 256
+	# reduced to 512 ram for early development
+	mem_size = 512 + 256 + 256
 	# each event can store up to 8 bytes of data
 	ev_count = mem_size / 8
 }

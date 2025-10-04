@@ -9,11 +9,11 @@ import sys
 stack_size = 256
 nstacks = 2
 nevent_bytes = 8
+reset_vector = 0x100
 storage_event_id_start = 10
-# TODO: put program at #0100 instead of #0
 
 def cmds(bytecode_input):
-	event_id = storage_event_id_start + (stack_size * nstacks)//nevent_bytes
+	event_id = storage_event_id_start + (stack_size * nstacks + reset_vector)//nevent_bytes
 	buf = array.array('B', [0]*8)
 	for _ in iter(functools.partial(bytecode_input.readinto, buf), 0):
 		x = int.from_bytes(buf[:4], "big", signed=True)
@@ -24,6 +24,8 @@ def cmds(bytecode_input):
 			buf[i] = 0
 	# erase event (we expect the setup event to be autorun, erase to avoid inf looping)
 	yield "<EventCommand><code>12320</code><indent>0</indent><string></string><parameters></parameters></EventCommand>"
+	# v[20] = 0x100 (set PC to the reset vector)
+	yield "<EventCommand><code>10220</code><indent>0</indent><string></string><parameters>0 20 0 0 0 256 0</parameters></EventCommand>"
 
 
 if __name__ == "__main__":

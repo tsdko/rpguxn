@@ -1,8 +1,7 @@
-( final wst (hex): |69 69 01 01 )
-@zero
-#6969
-;zero LDA2
-#a069 EQU2 ( output should be 1 )
-#42 ;zero STAk
-POP2 #69
-;zero LDA2 EQU2 ( output should be 1 )
+( final wst (hex): |01 )
+#08 #03 DIV      ( expected value: 02 )
+#00 DIVk NIP     ( expected value: 00 )
+#69f0 #0005 MUL2 ( expected value: 11 b0 )
+SUB2             ( expected value: f0 50 )
+ADD              ( expected value: 40 )
+#40 EQU          ( expected value: 01 )

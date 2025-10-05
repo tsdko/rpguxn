@@ -1,7 +1,5 @@
-( final wst (hex): |01 )
-#08 #03 DIV      ( expected value: 02 )
-#00 DIVk NIP     ( expected value: 00 )
-#69f0 #0005 MUL2 ( expected value: 11 b0 )
-SUB2             ( expected value: f0 50 )
-ADD              ( expected value: 40 )
-#40 EQU          ( expected value: 01 )
+#08 #13 ORA 
+#55 AND
+#0a EOR
+#12 SFT
+?{ #69 }

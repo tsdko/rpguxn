@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 stack_size = 256
-nstacks = 2
+nstacks = 3 # technically 2 but the device page is close enough to a stack
 nevent_bytes = 8
 reset_vector = 0x100
 storage_event_id_start = 10

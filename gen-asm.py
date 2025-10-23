@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 import array
 import functools
+import re
 import tempfile
 import os
 import subprocess
@@ -10,18 +11,30 @@ stack_size = 256
 nstacks = 3 # technically 2 but the device page is close enough to a stack
 nevent_bytes = 8
 reset_vector = 0x100
-storage_event_id_start = 10
+map_w = 500
+map_h = 500
+storage_tiles_y_start = 15
 
 def cmds(bytecode_input):
-	event_id = storage_event_id_start + (stack_size * nstacks + reset_vector)//nevent_bytes
-	buf = array.array('B', [0]*8)
-	for _ in iter(functools.partial(bytecode_input.readinto, buf), 0):
-		x = int.from_bytes(buf[:4], "big", signed=True)
-		y = int.from_bytes(buf[4:], "big", signed=True)
-		yield f"<EventCommand><code>10860</code><indent>0</indent><string></string><parameters>{event_id} 0 {x} {y}</parameters></EventCommand>"
-		event_id += 1
-		for i in range(len(buf)):
-			buf[i] = 0
+	tiles_per_byte = 2
+	start = storage_tiles_y_start * map_w + (stack_size*nstacks + reset_vector) * tiles_per_byte
+	x = start%map_w
+	y = start//map_w
+	for bs in iter(functools.partial(bytecode_input.read, 1), b''):
+		opcode = bs[0]
+		yield f"<EventCommand><code>3015</code><indent>0</indent><string></string><parameters>0 0 0 {opcode&127} {x} {y} 1 1 0</parameters></EventCommand>"
+		x += 1
+		if x >= map_w:
+			x = 0
+			y += 1
+		if y >= map_h:
+			raise Exception("input too big")
+		yield f"<EventCommand><code>3015</code><indent>0</indent><string></string><parameters>0 0 0 {opcode>>7} {x} {y} 1 1 0</parameters></EventCommand>"
+		x += 1
+		if x >= map_w:
+			x = 0
+			y += 1
+
 	# erase event (we expect the setup event to be autorun, erase to avoid inf looping)
 	yield "<EventCommand><code>12320</code><indent>0</indent><string></string><parameters></parameters></EventCommand>"
 	# v[20] = 0x100 (set PC to the reset vector)
